@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import dynamic from "next/dynamic";
 import "./globals.css";
 import "@/src/shaders/threeui.css";
+import Script from "next/script";
 
 const SmoothScroll = dynamic(() => import("@/components/smooth-scroll"), { ssr: false });
 const VisitorTracker = dynamic(() => import("@/components/visitor-tracker"), { ssr: false });
@@ -127,6 +128,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="antialiased font-sans">
+<script src="https://helpassist.bdatech.in/widget.js" data-key="QT4HvjyJz2A3V-q7BjApmA" async></script>
         <NextTopLoader
           color="#0066B2"
           initialPosition={0.08}
