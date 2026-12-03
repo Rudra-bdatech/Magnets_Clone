@@ -12,6 +12,7 @@ import { safeSetItem, setSessionExpiry } from "@/lib/store";
 
 import GoogleAuthButton from "@/components/ui/google-auth-button";
 import { sanitizeRedirect } from "@/lib/redirect";
+import { identifyInstaFlowUser } from "@/components/instaflow-identity";
 
 function getClientCookie(name: string): string | null {
   if (typeof document === "undefined") return null;
@@ -103,6 +104,7 @@ function LoginForm() {
             safeSetItem("currentUserAccount", JSON.stringify(data.account));
           }
         }
+        void identifyInstaFlowUser();
         setStatus("opening_dashboard");
         window.location.href = redirectTarget;
 

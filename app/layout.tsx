@@ -107,6 +107,11 @@ const themeScript = `
 
 
 import NextTopLoader from "nextjs-toploader";
+import InstaFlowIdentity from "@/components/instaflow-identity";
+
+const instaflowUrl = process.env.NEXT_PUBLIC_INSTAFLOW_URL?.trim().replace(/\/+$/, "");
+const instaflowWidgetKey = process.env.NEXT_PUBLIC_INSTAFLOW_WIDGET_KEY?.trim();
+const isInstaFlowConfigured = Boolean(instaflowUrl && instaflowWidgetKey);
 
 export default function RootLayout({
   children,
@@ -128,7 +133,6 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="antialiased font-sans">
-<script src="https://helpassist.bdatech.in/widget.js" data-key="QT4HvjyJz2A3V-q7BjApmA" async></script>
         <NextTopLoader
           color="#0066B2"
           initialPosition={0.08}
@@ -144,6 +148,16 @@ export default function RootLayout({
         <SmoothScroll />
         <VisitorTracker />
         <div className="contents app-theme">{children}</div>
+        {isInstaFlowConfigured && (
+          <>
+            <Script
+              src={`${instaflowUrl}/widget.js`}
+              data-key={instaflowWidgetKey}
+              strategy="afterInteractive"
+            />
+            <InstaFlowIdentity />
+          </>
+        )}
       </body>
     </html>
   );

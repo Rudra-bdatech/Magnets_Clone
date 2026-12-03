@@ -7,6 +7,7 @@ import { Loader2, MailCheck } from "lucide-react";
 import AuthShell from "@/components/auth-shell";
 import Button from "@/components/ui/button";
 import { sanitizeRedirect } from "@/lib/redirect";
+import { resetInstaFlowUser } from "@/components/instaflow-identity";
 
 const RESEND_COOLDOWN_SECONDS = 60;
 
@@ -96,6 +97,7 @@ function VerifyPageContent() {
   };
 
   const handleSignOut = async () => {
+    resetInstaFlowUser();
     try {
       await fetch("/api/auth/logout", { method: "POST", cache: "no-store" });
     } catch (_) { }

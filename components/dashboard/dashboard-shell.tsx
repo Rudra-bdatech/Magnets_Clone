@@ -23,6 +23,7 @@ import { LogoutIcon } from "@/components/icons/logout-icon";
 import type { AnimatedIconHandle } from "@/components/icons/types";
 import { useIsMobile } from "@/lib/use-mobile";
 import { SubscriptionGate, TrialBanner, useAccountAccess } from "@/components/dashboard/subscription-gate";
+import { resetInstaFlowUser } from "@/components/instaflow-identity";
 
 export interface SidebarContextType {
   isCollapsed: boolean;
@@ -101,6 +102,7 @@ function ejectSuspendedOrExpired(suspended = false) {
   try {
     window.Libredesk?.logout?.();
   } catch (_) {}
+  resetInstaFlowUser();
   try {
     const lastMethod = localStorage.getItem("leadmagnets_last_auth_method");
     const lastEmail = localStorage.getItem("leadmagnets_last_auth_email");
@@ -441,6 +443,7 @@ export default function DashboardShell({
     try {
       window.Libredesk?.logout?.();
     } catch (_) {}
+    resetInstaFlowUser();
 
     if (typeof window !== "undefined") {
       try {
